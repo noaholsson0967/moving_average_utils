@@ -24,3 +24,10 @@ incomplete window.
 
 The first `window - 1` outputs are `None`. For a window of 1, the first output
 is the first value itself, and no warm-up is needed.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
